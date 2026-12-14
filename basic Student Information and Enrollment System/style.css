@@ -1,0 +1,143 @@
+/* ---------- Design tokens: a 4-color palette ---------- */
+:root {
+  --color-navy: #1d3557;   /* text, buttons, strong accents */
+  --color-blue: #457b9d;   /* borders, hover, focus */
+  --color-aqua: #a8dadc;   /* page background, headings, soft badges */
+  --color-cream: #f1faee;  /* panels and inputs */
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+  color: var(--color-navy);
+  background: var(--color-aqua);
+  line-height: 1.5;
+}
+
+h1, h2 { font-family: Georgia, "Times New Roman", serif; margin: 0; }
+
+/* ---------- Page layout ---------- */
+.page-header {
+  padding: 2rem 1.5rem 1rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.page-header h1 { font-size: 1.9rem; }
+.page-header p { margin: 0.4rem 0 0; }
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 3rem;
+  align-items: start;
+}
+
+.panel {
+  background: var(--color-cream);
+  border: 2px solid var(--color-navy);
+  border-radius: 8px;
+  padding: 1.5rem;
+}
+.panel h2 { font-size: 1.3rem; margin-bottom: 1rem; }
+
+/* ---------- Form ---------- */
+fieldset { border: 0; padding: 0; margin: 0 0 1.5rem; }
+legend {
+  font-family: Georgia, serif;
+  font-size: 1.15rem;
+  padding: 0 0 0.5rem;
+  margin-bottom: 0.25rem;
+  border-bottom: 2px solid var(--color-blue);
+  width: 100%;
+}
+
+label { display: block; margin-top: 0.9rem; font-weight: 600; font-size: 0.95rem; }
+
+input, select {
+  width: 100%;
+  margin-top: 0.3rem;
+  padding: 0.6rem 0.7rem;
+  font: inherit;
+  color: var(--color-navy);
+  background: var(--color-cream);
+  border: 1px solid var(--color-blue);
+  border-radius: 6px;
+}
+input::placeholder { color: var(--color-blue); }
+input:focus, select:focus, button:focus-visible {
+  outline: 3px solid var(--color-aqua);
+  border-color: var(--color-navy);
+}
+
+/* Errors use bold navy text, a thick border, and a "!" icon (no extra color) */
+.invalid { border: 2px solid var(--color-navy); }
+.error { display: block; min-height: 1.1rem; font-size: 0.85rem; font-weight: 700; }
+.error:not(:empty)::before { content: "! "; }
+
+.actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+button {
+  font: inherit;
+  font-weight: 600;
+  padding: 0.65rem 1.2rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.btn-primary {
+  background: var(--color-navy);
+  color: var(--color-cream);
+  border: 1px solid var(--color-navy);
+}
+.btn-primary:hover { background: var(--color-blue); border-color: var(--color-blue); }
+
+/* ---------- Record cards ---------- */
+.empty { margin: 0; }
+
+/* One record = two separate cards stacked with a gap */
+.record {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+.record-section {
+  border: 1px solid var(--color-blue);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.record-section h3 {
+  margin: 0;
+  padding: 0.55rem 1rem;
+  font-size: 0.95rem;
+  background: var(--color-aqua);
+  border-bottom: 1px solid var(--color-blue);
+}
+
+.record dl { margin: 0; padding: 0.4rem 1rem; }
+.record .row {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 0.75rem;
+  padding: 0.4rem 0;
+}
+.record dt { font-weight: 400; }
+.record dd { margin: 0; font-weight: 700; }
+
+/* Status badges: dark filled = Enrolled, light outlined = Pending */
+.status {
+  display: inline-block;
+  padding: 0.1rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  border: 1px solid var(--color-navy);
+}
+.status-enrolled { background: var(--color-navy); color: var(--color-cream); }
+.status-pending { background: var(--color-aqua); color: var(--color-navy); }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 760px) {
+  .layout { grid-template-columns: 1fr; }
+}
